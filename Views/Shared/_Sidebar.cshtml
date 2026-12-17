@@ -1,0 +1,25 @@
+﻿@using CheatSheet.Models
+@{ UserModel LoginDetails = (UserModel)HttpContext.Current.Session["__userDetails"]; }
+<ul class="list-group sticky-top sticky-offset">
+        <li>
+            @if (LoginDetails.IsAdmin == true)
+            {
+                <a href="@Url.Action("Index", "Dashboard")" class="list-group-item list-group-item-action bg-dark text-white @(ViewContext.RouteData.Values["Controller"].ToString() == "Dashboard" ? "active" : "")">
+                    <i class="fa fa-dashboard fa-fw mr-3"></i> Dashboard
+                </a>
+            }
+            @if (LoginDetails.DeptId <= 7 || LoginDetails.DeptId == null)
+            {
+                <a href="@Url.Action("Index", "Home")" class="list-group-item list-group-item-action bg-dark text-white @(ViewContext.RouteData.Values["Controller"].ToString() == "Home" ? "active" : "")">
+                    <i class="fa fa-home fa-fw mr-3"></i> Home
+                </a>
+            }
+            @if (LoginDetails.IsAdmin == true || LoginDetails.DeptId == 1 || LoginDetails.DeptId == 3 || LoginDetails.DeptId > 7)
+            {
+                <a href="@Url.Action("Index","Upload")" class="list-group-item list-group-item-action bg-dark text-white @(ViewContext.RouteData.Values["Controller"].ToString() == "Upload" ? "active" : "")">
+                    <i class="fa fa-upload fa-fw mr-3"></i> Upload Docs
+                </a>
+            }
+        </li>
+    @*}*@
+</ul>

@@ -1,0 +1,192 @@
+﻿body {
+    padding-top: 50px;
+    padding-bottom: 20px;
+}
+
+/* Set padding to keep content from hitting the edges */
+.body-content {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+
+.leadershipHeader {
+    background: #005856;
+    height: 97px;
+}
+
+.leadershipImg {
+    margin-top: 17px;
+    margin-left: 14px;
+    position: absolute;
+}
+
+.rightTextStyl {
+    float: right;
+    margin-right: 25px;
+    color: #fff;
+    font-weight: 500;
+    margin-top: 33px;
+    font-size: 14px;
+}
+
+.leadershipHeaderText {
+    margin-left: 100px;
+    position: absolute;
+    margin-top: 31px;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.bodyLeaderContent {
+    height: 100vh;
+    max-height: Calc(100vh - 324px);
+    overflow: auto;
+}
+
+.landingrow {
+    content: "";
+    display: table;
+    clear: both;
+    width: 100% !important;
+}
+
+.landingcolumn {
+    float: left;
+    width: 49%;
+    border: 1px solid #e9ecef8a;
+    padding: 10px;
+}
+
+.landingcolumn50 {
+    float: left;
+    width: 50%;
+    border: 1px solid #e9ecef8a;
+    padding: 10px;
+}
+
+.landingcolumnspace {
+    float: left;
+    width: 2%;
+    padding: 10px;
+}
+
+.mainDiv {
+    height: 100vh;
+    max-height: Calc(100vh - 200px);
+}
+
+.landingHeading {
+    font-size: 14.0pt;
+    font-weight: 700;
+    text-align: left;
+    vertical-align: middle;
+    border-top: 0.5pt solid #BFBFBF;
+    border-right: none;
+    border-bottom: 0.5pt solid #BFBFBF;
+    border-left: 0.5pt solid #BFBFBF;
+    background: #D9D9D9;
+    mso-pattern: black none;
+    white-space: normal;
+    padding-left: 9px;
+    mso-char-indent-count: 1;
+}
+
+.remarkText {
+    mso-style-parent: style0;
+    font-style: italic;
+    text-align: left;
+    vertical-align: middle;
+    background: white;
+    mso-pattern: black none;
+    white-space: normal;
+    padding-left: 9px;
+}
+
+.remarkBoarder {
+    mso-style-parent: style0;
+    text-align: left;
+    height: 161px;
+    border: 1px solid #d9d9d963;
+    vertical-align: middle;
+    background: white;
+    mso-pattern: black none;
+    white-space: normal;
+    padding-left: 9px;
+}
+
+.tdBorder {
+    border: 1px solid #d9d9d9;
+    padding: 6px;
+}
+
+.centerText {
+    text-align: center;
+}
+
+.landingHeading1 {
+    color: white;
+    font-size: 14.0pt;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+    border: 0.5pt solid #A6A6A6;
+    background: #00827E;
+}
+
+.thStyl1 {
+    mso-style-parent: style0;
+    font-weight: 700;
+    text-align: left;
+    vertical-align: middle;
+    border: 0.5pt solid #A6A6A6;
+    background: #D9D9D9;
+    mso-pattern: black none;
+    white-space: normal;
+    padding-left: 9px;
+}
+
+.rndArticle {
+    height: 100vh !important;
+    margin-left: 0px !important;
+    overflow: auto;
+    background: #F2F2F2;
+    max-height: Calc(100vh - 352px);
+}
+.bold{
+    font-weight:600;
+}
+.green{
+        background: #C6E0B4;
+}
+
+.thStyl{
+        mso-style-parent: style0;
+    color: white;
+    font-size: 14.0pt;
+    font-weight: 700;
+    height: 38px;
+    text-align: center;
+    vertical-align: middle;
+    border-top: 0.5pt solid #A6A6A6;
+    border-right: 0.5pt solid #A6A6A6;
+    border-bottom: none;
+    border-left: 0.5pt solid #A6A6A6;
+    background: teal;
+    mso-pattern: black none;
+    white-space: normal;
+}
+.gray{
+        background: #D9D9D9;
+}
+
+.rightText{
+        text-align: right;
+}

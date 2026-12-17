@@ -1,0 +1,120 @@
+﻿@using CheatSheet.Models
+@{ UserModel LoginDetails = (UserModel)HttpContext.Current.Session["__userDetails"]; }
+<nav class="navbar navbar-expand-md navbar-dark bg-primary fixed-top">
+
+    <div class="container-fluid">
+
+
+        <div class="logo">
+            <a href="#">
+                <img style="margin-top: 5px; margin-left:15px;width:150px;" src="~/images/Suzlon_White_Resize_Logo.png" >
+            </a>
+        </div>
+
+        <div style=" display: flex;justify-content: center;">
+            @*<a class="navbar-brand" href="@Url.Action("Index","Dashboard")">
+                    <h2>Suzlon Facts and Statistics</h2>
+                </a>*@
+            <h4><span style="color:white!important; font-weight:bold"> Suzlon Facts and Statistics </span></h4>
+        </div>
+
+
+
+        <div class="card-right-btn">
+            <ul class="navbar-nav">
+
+                <li class="nav-item marg-left-right header-menu">
+                    <a href="@System.Configuration.ConfigurationManager.AppSettings["Home"].ToString()">
+                        <i class="fa fa-home fa-fw"></i> Home
+                    </a>
+                </li>
+
+
+
+                <li class="nav-item marg-left-right header-menu">
+                    <a href="@Url.Action("Index", "DashBoard")">
+                        <i class="fa fa-home fa-fw"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item marg-left-right header-menu">
+                    @if (LoginDetails.DeptId <= 7 || LoginDetails.DeptId == null)
+                    {
+                        <a href="@Url.Action("Index", "Home")">
+                            <i class="fa fa-edit fa-fw"></i> Key Fact
+                        </a>
+                    }
+                </li>
+                <li class="nav-item marg-left-right header-menu">
+                    @if (LoginDetails.IsAdmin == true || LoginDetails.DeptId == 1 || LoginDetails.DeptId == 3 || LoginDetails.DeptId > 7)
+                    {
+                        <a href="@Url.Action("Index","Upload")">
+                            <i class="fa fa-upload fa-fw"></i> Upload Docs
+                        </a>
+                    }
+
+                </li>
+
+                <li class="nav-item marg-left-right header-menu">
+                    <a href="@System.Configuration.ConfigurationManager.AppSettings["Home"].ToString()">
+                        <i class="fa fa-sign-out fa-fw" style="text-decoration: none !important"></i>&nbsp;Logout
+                    </a>
+                </li>
+
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item marg-left header-menu">
+                    @if (LoginDetails != null)
+                    {
+                        <span style="font-weight:normal;">Welcome : </span> <span style="font-weight:normal;">@LoginDetails.Name</span><span style="font-weight:normal;">  </span>
+                    }
+                </li>
+            </ul>
+        </div>
+
+
+    </div>
+
+    @*<div class="container-fluid">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+
+                    <a class="navbar-brand" href="@Url.Action("Index","Dashboard")">
+                        <h2>Suzlon Facts and Statistics</h2>
+                    </a>
+                </li>
+            </ul>
+            <ul class="navbar-nav"></ul>
+            <ul class="navbar-nav">
+                <li class="nav-item marg-left-right">
+                    <a href="@Url.Action("Index", "DashBoard")" class="fg-dark">
+                        <i class="fa fa-home fa-fw"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item marg-left-right">
+                @if (LoginDetails.DeptId <= 7 || LoginDetails.DeptId == null)
+                    {
+                        <a href="@Url.Action("Index", "Home")" class="fg-dark">
+                            <i class="fa fa-edit fa-fw"></i> Key Fact
+                        </a>
+                    }
+                </li>
+                <li class="nav-item marg-left-right">
+                    @if (LoginDetails.IsAdmin == true || LoginDetails.DeptId == 1 || LoginDetails.DeptId == 3 || LoginDetails.DeptId > 7)
+                    {
+                        <a href="@Url.Action("Index","Upload")" class="fg-dark">
+                            <i class="fa fa-upload fa-fw"></i> Upload Docs
+                        </a>
+                    }
+
+
+                </li>
+                <li class="nav-item marg-left">
+                    @if (LoginDetails != null)
+                    {
+                        <span style="font-weight:normal;">Welcome : </span>  <span style="font-weight:normal;">@LoginDetails.Name</span><span style="font-weight:normal;">  </span>
+
+                    }
+                </li>
+            </ul>
+        </div>*@
+</nav>

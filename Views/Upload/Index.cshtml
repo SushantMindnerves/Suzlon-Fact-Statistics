@@ -1,0 +1,172 @@
+﻿@using System.Web.Optimization
+@using CheatSheet.Models
+@model UploadModal
+@{
+    ViewBag.Title = "Upload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{ UserModel LoginDetails = (UserModel)HttpContext.Current.Session["__userDetails"];
+    string DocType = string.Empty;
+    if (LoginDetails.DeptId == 1){
+        DocType = "Installed Capacity - Global";
+    }
+    else if(LoginDetails.DeptId == 3){
+        DocType = "Manufacturing Locations";
+    }else if (LoginDetails.DeptId == 8)
+    {
+        DocType = "Leadership";
+    }else if(LoginDetails.DeptId == 9)
+    {
+        DocType = "Product and RD";
+    }else if(LoginDetails.DeptId == 10)
+    {
+        DocType = "CSR Out Reach";
+    }
+ }
+<div style="margin-right:10px;">
+    <div class="card @((LoginDetails.DeptId.ToString() == "" || LoginDetails.IsAdmin == true)? "d-hide" : "")">
+        <div class="card-header">
+            <h6>Upload Document for @DocType</h6>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("UploadDoc", "Upload", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", @id = "form" }))
+            {
+            <div class="row">
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        @Html.Label("Financial Year")
+                        @Html.DropDownListFor(m => m.FinancialYear, new SelectList(ViewBag.FYears, "Name", "Name"), "Select Financial Year", new { @class = "form-control dropdown" })
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        @Html.Label("Select Quarter")
+                        @Html.DropDownListFor(m => m.Quarter, ClsEnum.lstQuarter, "Select Quarter", new { @class = "form-control dropdown" })
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        @Html.Label("Select Fact Type")
+                        @*@Html.DropDownListFor(m => m.Quarter, ClsEnum.lstQuarter, "Select Quarter", new { @class = "form-control dropdown" })*@
+                        @Html.DropDownListFor(modelItem => modelItem.FactType, new[]
+                   {
+                       new SelectListItem { Text = "Select Fact Type", Value = "" },
+                       new SelectListItem { Text = "Overview", Value = "Overview" },
+                       new SelectListItem { Text = "Suzlon Leadership", Value = "Suzlon Leadership" },
+                       new SelectListItem { Text = "Installed Capacity", Value = "Installed Capacity" },
+                       new SelectListItem { Text = "CSR Out reach", Value = "CSR Out reach" },
+                       new SelectListItem { Text = "Product and R&D", Value = "Product and R&D" },
+                       new SelectListItem { Text = "Manufacturing Locations", Value = "Manufacturing Locations" }
+                       
+                   }, new { @class = "form-control dropdown" })
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="form-group" style="margin-top:33px !important">
+                        @Html.Label("Select File")
+                        <input type="file" id="uploadFile" name="@DocType" multiple>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="form-group" style="margin-top:25px;">
+                        <button class="btn btn-info">
+                            <i class="fa fa-upload"></i> Upload
+                        </button>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <h6 style="display:inline-block">Uploaded Documents</h6>
+
+                @*@if (LoginDetails.DeptId <= 7 || LoginDetails.DeptId == null)
+                {
+                    <a style="float: right;margin-right: 16px; color:#fff !important" href="@Url.Action("Index", "Home")" class="fg-dark">
+                        <i class="fa fa-home fa-fw"></i> Key Fact
+                    </a>
+                }*@
+            
+        </div>
+        <div class="card-body">
+            <table id="tblDocs" class="display" cellspacing="0" border="1">
+                <thead>
+                    <tr>
+                        <th>Financial Year</th>
+                        <th>Quarter</th>
+                        <th>Document Name</th>
+                        <th>Uploaded Date</th>
+                        <th>Created By</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var doc in ViewBag.lstDocs)
+                    {
+                        <tr>
+                            <td>@doc.FinancialYear</td>
+                            <td>@doc.Quarter</td>
+                            <td>@doc.FileName</td>
+                            <td>@doc.CreatedOn</td>
+                            <td>@doc.CreatedBy</td>
+                            <td class="text-center"><a href="@Url.Action("Download","Upload", new { filename = doc.FileName })" target="_blank" class="btn btn-sm btn-info"><i class="fa fa-download"></i></a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@Scripts.Render("~/bundles/jquery")
+<script>
+    $(document).ready(function () {
+        var table = $("#tblDocs").DataTable({
+            autoWidth: false,
+            columnDefs: [{ targets: [0], width: "12%" }, { targets: [1], width: "10%" }, { targets: [2], width: "40%" }, { targets: [3], width: "20%" }, { targets: [4], width: "10%" }, { targets: [5], width: "8%" }],
+            bLengthChange: false
+        });
+
+        $("#form").submit(function(){
+            console.log($("#uploadFile").val());
+            if ($("#uploadFile").val() == "") {
+                toastr.error("Please select file.!!", "Cheat Sheet");
+                return false;
+            } else {
+                var file = getNameFromPath($("#uploadFile").val());
+                if (file != null) {
+                    var extension = file.substr((file.lastIndexOf('.') + 1));
+                    switch (extension) {
+                        case 'xls':
+                        case 'xlsx':
+                        case 'pdf':
+                            flag = true;
+                            break;
+                        default:
+                            flag = false;
+                    }
+                }
+                if (flag == false) {
+                    toastr.error("You can upload only xls,xlsx,pdf extension file.!!", "Cheat Sheet");
+                    return false;
+                }
+            }
+
+            return true;
+        });
+    });
+
+    //get file path from client system
+    function getNameFromPath(strFilepath) {
+        var objRE = new RegExp(/([^\/\\]+)$/);
+        var strName = objRE.exec(strFilepath);
+
+        if (strName == null) {
+            return null;
+        }
+        else {
+            return strName[0];
+        }
+    }
+</script>

@@ -1,0 +1,109 @@
+﻿@using CheatSheet.Models
+@{
+    ViewBag.Title = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string InsCap = string.Empty;
+}
+@model IEnumerable<UploadModal>
+
+<div style="margin-right:10px;">
+
+    <div class="card">
+        
+        <div class="card-body">
+            <nav>
+                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                    <a class="nav-item nav-link @(ViewBag.Type=="KeyFact"?"active":"")" id="nav-home-tab" data-toggle="tab" href="#KeyFact" role="tab" aria-controls="KeyFact" aria-selected="true">Overview</a>
+                    <a class="nav-item nav-link @(ViewBag.Type=="Leadership"?"active":"")" id="nav-home-tab"  data-toggle="tab" href="#Leadership" role="tab" aria-controls="Leadership" aria-selected="true">Suzlon Leadership</a>
+                    <a class="nav-item nav-link @(ViewBag.Type=="InsCap"?"active":"")" id="nav-profile-tab" data-toggle="tab" href="#InsCap" role="tab" aria-controls="InsCap" aria-selected="false">Installed Capacity</a>
+                    <a class="nav-item nav-link @(ViewBag.Type=="CSR"?"active":"")" id="nav-contact-tab" data-toggle="tab" href="#CSR" role="tab" aria-controls="CSR" aria-selected="false">CSR Out reach</a>
+                    <a class="nav-item nav-link @(ViewBag.Type=="Product"?"active":"")" id="nav-contact-tab" data-toggle="tab" href="#Product" role="tab" aria-controls="Product" aria-selected="false">Product and R&D</a>
+                    <a class="nav-item nav-link @(ViewBag.Type=="ManLoc"?"active":"")" id="nav-contact-tab" data-toggle="tab" href="#ManLoc" role="tab" aria-controls="ManLoc" aria-selected="false">Manufacturing Locations</a>
+                </div>
+            </nav>
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade @(ViewBag.Type=="KeyFact"?"show active":"")" id="KeyFact" role="tabpanel" aria-labelledby="KeyFact">
+                    @*<div class="iframe">
+                        @Html.Raw(ViewBag.data)
+                    </div>
+                    <div class="file-down">
+                        <a href="@Url.Action("DownloadKeyFact","Dashboard")" class="btn btn-success float-right"><i class="fa fa-download"></i></a>
+                    </div>*@
+                    <iframe src="./../images/HtmlExport_files/Overview.pdf" height="450"></iframe>
+                    @if (Model.Where(item => item.FileName.Contains("Leadership")).Count() > 0)
+                    {
+                        string Leadership = Model.Where(item => item.FileName.Contains("Leadership")).FirstOrDefault().FileName;
+                        <a href="@Url.Action("Download","Upload", new { filename = Leadership })" class="btn btn-success btn-height float-right"><i class="fa fa-download"></i></a>
+                    }
+                    
+                </div>
+                <div class="tab-pane fade @(ViewBag.Type=="Leadership"?"show active":"")" id="Leadership" role="tabpanel" aria-labelledby="Leadership">
+                    <iframe src="./../images/HtmlExport_files/Leadership.pdf" height="450"></iframe>
+                    @if (Model.Where(item => item.FileName.Contains("Leadership")).Count() > 0)
+                    {
+                        string Leadership = Model.Where(item => item.FileName.Contains("Leadership")).FirstOrDefault().FileName;
+                        <a href="@Url.Action("Download","Upload", new { filename = Leadership })" class="btn btn-success btn-height float-right"><i class="fa fa-download"></i></a>
+                    }
+                </div>
+                <div class="tab-pane fade @(ViewBag.Type=="InsCap"?"show active":"")" id="InsCap" role="tabpanel" aria-labelledby="InsCap">
+                    <iframe src="./../images/HtmlExport_files/InstalledCapacity.pdf" height="450"></iframe>
+                    @if (Model.Where(item => item.FileName.Contains("Capacity")).Count() > 0)
+                    {
+                        InsCap = Model.Where(item => item.FileName.Contains("Capacity")).FirstOrDefault().FileName;
+                        <a href="@Url.Action("Download","Upload", new { filename = InsCap })" class="btn btn-success btn-height float-right"><i class="fa fa-download"></i></a>
+                    }
+                </div>
+                <div class="tab-pane fade @(ViewBag.Type=="CSR"?"show active":"")" id="CSR" role="tabpanel" aria-labelledby="CSR">
+                    <iframe src="./../images/HtmlExport_files/CSR.pdf" height="450"></iframe>
+                    @if (Model.Where(item => item.FileName.Contains("CSR")).Count() > 0)
+                    {
+                        string csr = Model.Where(item => item.FileName.Contains("CSR")).FirstOrDefault().FileName;
+                        <a href="@Url.Action("Download","Upload", new { filename = csr })" class="btn btn-success btn-height float-right"><i class="fa fa-download"></i></a>
+                    }
+                </div>
+                <div class="tab-pane fade @(ViewBag.Type=="Product"?"show active":"")" id="Product" role="tabpanel" aria-labelledby="Product">
+                    <iframe src="./../images/HtmlExport_files/Product.pdf" height="450"></iframe>
+                    @if (Model.Where(item => item.FileName.Contains("Product")).Count() > 0)
+                    {
+                        string Product = Model.Where(item => item.FileName.Contains("Product")).FirstOrDefault().FileName;
+                        <a href="@Url.Action("Download","Upload", new { filename = Product })" class="btn btn-success btn-height float-right"><i class="fa fa-download"></i></a>
+                    }
+                </div>
+                <div class="tab-pane fade @(ViewBag.Type=="ManLoc"?"show active":"")" id="ManLoc" role="tabpanel" aria-labelledby="ManLoc">
+                    <iframe src="./../images/HtmlExport_files/Manufacturing.pdf" height="450"></iframe>
+                    @if (Model.Where(item => item.FileName.Contains("Manufacturing")).Count() > 0)
+                    {
+                        string Manf = Model.Where(item => item.FileName.Contains("Manufacturing")).FirstOrDefault().FileName;
+                        <a href="@Url.Action("Download","Upload", new { filename = Manf })" class="btn btn-success btn-height float-right"><i class="fa fa-download"></i></a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    iframe{
+        width:95%;
+    }
+    .iframe{
+        width:95%;
+        float:left;
+        height: 450px;
+        overflow:auto;
+    }
+    .file-down {
+        width:5%;
+        float:right;
+    }
+    nav {
+        /*background-color: #00a096;*/
+        background: linear-gradient(286deg, rgba(8,132,184,1) 8%, rgba(21,142,163,1) 51%);
+        border-radius: .25rem;
+    }
+    .active {
+        color: #000 !important;
+    }
+    .btn-height{
+        height:10%;
+    }
+</style>

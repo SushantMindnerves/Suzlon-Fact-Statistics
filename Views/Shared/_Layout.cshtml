@@ -1,0 +1,113 @@
+﻿@using System.Web.Optimization
+@using CheatSheet.Models;
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Cheat Sheet</title>
+    @Styles.Render("~/Content/css")
+</head>
+<body>
+    <div class="loader"></div>
+    @Html.Partial("_Header")
+
+    <div class="row" id="body-row">
+        <!-- Sidebar -->
+        <div id="sidebar-container" class="sidebar-expanded d-none d-md-block d-lg-block d-xl-block col-2">
+            @Html.Partial("_sidebar")
+        </div>
+
+        <!-- MAIN -->
+
+        <div class="col py-3">
+
+            @RenderBody()
+        </div>
+        <!-- Main Col END -->
+    </div>
+
+    <div class="d-flex justify-content-center align-items-center mt-5">
+        @Html.Partial("_Footer")
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/lib")
+    @if (ViewBag.ResultMsg != null)
+    {
+        var res = ViewBag.ResultMsg as ClsResponse;
+        if (res.IsSuccess)
+        {
+            <script type="text/javascript">toastr.success("@res.Msg","Cheat Sheet");</script>
+        }
+        else if (res.IsWarn)
+        {
+            <script type="text/javascript">toastr.warning("@res.Msg", "Cheat Sheet");</script>
+        }
+        else if (res.IsInfo)
+        {
+            <script type="text/javascript">toastr.info("@res.Msg", "Cheat Sheet");</script>
+        }
+        else
+        {
+            <script type="text/javascript">toastr.error("@res.Msg", "Cheat Sheet");</script>
+        }
+    }
+    <script type="text/javascript">
+        //$(window).load(function () {
+        //    $(".loader").fadeOut("slow");
+        //});
+
+        $(window).on("load", function () {
+            $(".loader").fadeOut("slow");
+        });
+
+        $('#PDFViewerModal').bind("contextmenu", function (e) {
+            return false;
+        });
+        // sandbox disable popups
+        if (window.self !== window.top && window.name != "view1") {
+            ;
+            window.alert = function () {/*disable alert*/ };
+            window.confirm = function () {/*disable confirm*/ };
+            window.prompt = function () {/*disable prompt*/ };
+            window.open = function () {/*disable open*/ };
+        }
+
+        $("#show-sidebar").click(function () {
+            if ($("#sidebar-container").hasClass("d-none")) {
+                $("#sidebar-container").removeClass("d-none");
+            }
+            else {
+                $("#sidebar-container").addClass("d-none");
+            }
+            if ($("#show-sidebar i").hasClass("fa-bars")) {
+                $("#show-sidebar i").removeClass("fa-bars").addClass("fa-times");
+            } else {
+                $("#show-sidebar i").removeClass("fa-times").addClass("fa-bars");
+            }
+        });
+
+        //added hide sidebar on load page
+        if ($("#sidebar-container").hasClass("d-md-block")) {
+            $("#sidebar-container").removeClass("d-md-block");
+        }
+        else {
+            $("#sidebar-container").addClass("d-md-block");
+        }
+        if ($("#sidebar-container").hasClass("d-lg-block")) {
+            $("#sidebar-container").removeClass("d-lg-block");
+        }
+        else {
+            $("#sidebar-container").addClass("d-lg-block");
+        }
+        if ($("#sidebar-container").hasClass("d-xl-block")) {
+            $("#sidebar-container").removeClass("d-xl-block");
+        }
+        else {
+            $("#sidebar-container").addClass("d-xl-block");
+        }
+        document.getElementById('main').style.height = window.innerHeight + 'px';
+    </script>
+</body>
+</html>

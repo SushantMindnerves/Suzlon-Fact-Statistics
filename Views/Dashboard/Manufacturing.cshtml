@@ -1,0 +1,135 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="margin-right:10px;">
+    <div style="margin-right:10px;">
+        <div class="card">
+            <div class="card-body">
+                <nav>
+                    <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                        <a class="nav-item nav-link @(ViewBag.Type=="KeyFact"?"active":"")" id="nav-home-tab" href="@Url.Action("KeyAndFact","Dashboard")" role="tab" aria-controls="KeyFact" aria-selected="true">Key Facts</a>
+                        <a class="nav-item nav-link @(ViewBag.Type=="Leadership"?"active":"")" id="nav-home-tab" href="@Url.Action("Leadership","Dashboard")" role="tab" aria-controls="Leadership" aria-selected="true">Suzlon Leadership</a>
+                        <a class="nav-item nav-link @(ViewBag.Type=="InsCap"?"active":"")" id="nav-profile-tab" data-toggle="tab" href="#InsCap" role="tab" aria-controls="InsCap" aria-selected="false">Installed Capacity</a>
+                        <a class="nav-item nav-link @(ViewBag.Type=="CSR"?"active":"")" id="nav-contact-tab" href="@Url.Action("CSR","Dashboard")" role="tab" aria-controls="CSR" aria-selected="false">CSR Out reach</a>
+                        <a class="nav-item nav-link @(ViewBag.Type=="Product"?"active":"")" id="nav-contact-tab" href="@Url.Action("RandDProduct","Dashboard")" role="tab" aria-controls="Product" aria-selected="false">Product and R&D</a>
+                        <a class="nav-item nav-link  @(ViewBag.Type=="Manufacturing"?"active":"")" id="nav-contact-tab" href="@Url.Action("Manufacturing","Dashboard")" role="tab" aria-controls="ManLoc" aria-selected="false">Manufacturing Locations</a>
+                        @*<div class="file-down">
+                <a href="@Url.Action("DownloadKeyFact","Dashboard")" class="btn btn-success float-right"><i class="fa fa-download"></i></a>
+            </div>*@
+                    </div>
+                </nav>
+                <div class="tab-content" id="nav-tabContent">
+                    <div class="tab-pane fade @(ViewBag.Type=="Manufacturing"?"show active":"")" id="Manufacturing" role="tabpanel" aria-labelledby="Manufacturing">
+                        <div class="iframe">
+                            @*@Html.Raw(@ViewBag.htmlf);*@
+                            @*@Html.Raw(ViewBag.data)*@
+                            <DIV style="border: 1px solid;">
+                                <DIV class='leadershipHeader'>
+                                    <img class='leadershipImg' src='~/Content/images/manufacturing.png' />
+                                    <p class='leadershipHeaderText'>Manufacturing</p>
+                                    <p class="rightTextStyl">Last updated: Sept. 2021</p>
+                                </DIV>
+                                </br>
+                                <div class="bodyLeaderContent">
+                                    <div class="landingrow">
+                                        <div class="landingcolumn">
+
+                                            @*<div class="landingHeading">  <P style="margin-bottom:0px !important;margin-left: 10px;">Top Leadership</P></div>*@
+                                            <table style="width:100% !important;">
+                                                <tr>
+                                                    <th  class="thStyl">Location</th>
+                                                    <th style="width:97px" class="thStyl">Year</th>
+                                                    <th  class="thStyl">Products</th>
+                                                </tr>
+                                                @Html.Raw(@ViewBag.ManufacturingSide1)
+
+                                            </table>
+
+                                            @*<div class="landingHeading" style="margin-top: 30px;">  <P style="margin-bottom:0px !important;margin-left: 10px;">Board Of Directors</P></div>
+                                            <table style="width:100% !important;">
+
+                                                @Html.Raw(@ViewBag.BoardOfDirectors)
+                                            </table>
+
+
+                                            <div class="landingHeading" style="margin-top: 30px;">  <P style="margin-bottom:0px !important;margin-left: 10px;">Executive Group:</P></div>
+                                            <table style="width:100% !important;">
+
+                                                @Html.Raw(@ViewBag.ExecutiveGroup)
+                                            </table>*@
+
+                                        </div>
+
+
+                                        <div class="landingcolumnspace"></div>
+
+                                        @*right side grid*@
+                                        <div class="landingcolumn">
+                                        
+                                            <table style="width:100% !important;">
+
+                                                <tr>
+                                                    <th class="thStyl">Location</th>
+                                                    <th style="width:97px" class="thStyl">Year</th>
+                                                    <th class="thStyl">Products</th>
+                                                </tr>
+                                                @Html.Raw(@ViewBag.ManufacturingSide2)
+                                            </table>
+                                            <p class="remarkText" style="margin-top: 62px !important;font-style: italic !important;font-weight: normal !important;">Remarks:</p>
+                                            <div class="remarkBoarder" style="height: 170px !important;margin-left: 0px !important;">
+                                                @Html.Raw(@ViewBag.Remarks)
+                                            </div>
+                                        </div>
+                                    </div>
+                                   
+
+                                </div>
+
+                            </DIV>
+                        </div>
+                      
+
+                    </div>
+           
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<style>
+    iframe {
+        width: 100%;
+    }
+
+    .iframe {
+        width: 100%;
+        float: left;
+        height: 100vh;
+        margin-top: 10px;
+        max-height: Calc(100vh - 199px);
+        overflow: auto;
+    }
+
+    .file-down {
+        width: 5%;
+        float: right;
+    }
+
+    .nav {
+        /*background-color: #00a096;*/
+        background: linear-gradient(286deg, rgba(8,132,184,1) 8%, rgba(21,142,163,1) 51%);
+        border-radius: .25rem;
+    }
+
+    .active {
+        color: #000 !important;
+    }
+
+    .btn-height {
+        height: 10%;
+    }
+</style>
+<link href="~/Content/Site.css" rel="stylesheet" />

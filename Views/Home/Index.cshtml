@@ -1,0 +1,645 @@
+﻿@using CheatSheet.Models
+@using System.Web.Optimization
+@model KeyFact
+@{
+    ViewBag.Title = "Home";
+}
+@{ UserModel LoginDetails = (UserModel)HttpContext.Current.Session["__userDetails"]; }
+<div style="margin-right:10px;">
+    <div class="card">
+        <div class="card-header">
+            <h5 class="text-center">
+                Key Facts
+            </h5>
+        </div>
+        <div class="card-body">
+
+            @using (Html.BeginForm("Create", "Home", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", @id = "form" }))
+            {
+                <div class="row">
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            @Html.Label("Financial Year")
+                            @Html.DropDownListFor(m => m.FinacialYear, new SelectList(ViewBag.FYears, "Name", "Name"), "Select Financial Year", new { @class = "form-control dropdown" })
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            @Html.Label("Select Quarter")
+                            @Html.DropDownListFor(m => m.Quarters, ClsEnum.lstQuarter, "Select Quarter", new { @class = "form-control dropdown" })
+                        </div>
+                    </div>
+                    <div class="col-sm-1">
+                        @Html.Label("  ")
+                        <button type="submit" class="btn btn-block btn-success btn-margin" formaction='@Url.Action("DownloadKeyFact","Home")' data-toggle="tooltip" title="Generate Excel"><i class="fa fa-download"></i></button>
+                    </div>
+                </div>
+                <div class="card @(LoginDetails.DeptId.ToString() == "1" ? "" : "restrict-div") ">
+                    <div class="card-header">
+                        <h6>Suzlon Installed capacity and global presence</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                @Html.Label("Total MW") <label class="small-text">installed (cumulative)</label>
+                            </div>
+                            <div class="col-sm-3">
+                                @Html.Label("Total Nos of WTG")
+                            </div>
+                            <div class="col-sm-3">
+                                @Html.Label("Total No of Countries presence")
+                            </div>
+                            <div class="col-sm-3">
+                                @Html.Label("Total installed capacity") <label class="small-text">in India</label>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                @Html.TextBoxFor(m => m.TotalMw, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Total MW", @autocomplete = "off" })
+                                @Html.HiddenFor(m => m.FactId)
+                            </div>
+                            <div class="col-sm-3">
+                                @Html.TextBoxFor(m => m.WTGNo, new { @class = "form-control IsNumberTwoDigit", @placeholder = "total WTG", @autocomplete = "off" })
+                            </div>
+                            <div class="col-sm-3">
+                                @Html.TextBoxFor(m => m.InstalledPresence, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Countries Presence", @autocomplete = "off" })
+                            </div>
+                            <div class="col-sm-3">
+                                @Html.TextBoxFor(m => m.InstalledCapcacity, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Installed Capacity", @autocomplete = "off" })
+                            </div>
+
+                        </div>
+
+                        @*row 2*@
+                        <div class="row mt-12">
+                            <div class="col-sm-3">
+                                @Html.Label("Average Turbine Size")
+                            </div>
+                            <div class="col-sm-3">
+                                @Html.Label("Total number of turbines") <label class="small-text"> installed in India</label>
+                            </div>
+                            <div class="col-sm-4">
+                                @Html.Label("Total No of Countries presence") <label class="small-text">(installed presence)</label>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                @Html.TextBoxFor(m => m.AverageTurbineSize, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Turbine Size (In MW)", @autocomplete = "off" })
+                            </div>
+                            <div class="col-sm-3">
+                                @Html.TextBoxFor(m => m.TotalTurbineInd, new { @class = "form-control IsNumberTwoDigit", @placeholder = "No. of turbines", @autocomplete = "off" })
+                            </div>
+                            <div class="col-sm-4">
+                                @Html.TextBoxFor(m => m.ContriesPresence, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Countries Presence", @autocomplete = "off" })
+                            </div>
+
+
+                        </div>
+                        @*<div class="row">
+                                <div class="col-sm-2">
+                                    <div class="form-group">
+                                        @Html.Label("Total MW") <label class="small-text">installed (cumulative)</label>
+                                        @Html.TextBoxFor(m => m.TotalMw, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Total MW", @autocomplete = "off" })
+                                        @Html.HiddenFor(m => m.FactId)
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="form-group">
+                                        @Html.Label("Total Nos of WTG")
+                                        @Html.TextBoxFor(m => m.WTGNo, new { @class = "form-control IsNumberTwoDigit", @placeholder = "total WTG", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="form-group">
+                                        @Html.Label("Total No of Countries presence")
+                                        @Html.TextBoxFor(m => m.InstalledPresence, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Countries Presence", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="form-group">
+                                        @Html.Label("Total installed capacity") <label class="small-text">in India</label>
+                                        @Html.TextBoxFor(m => m.InstalledCapcacity, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Installed Capacity", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="form-group">
+                                        @Html.Label("Average Turbine Size")
+                                        @Html.TextBoxFor(m => m.AverageTurbineSize, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Turbine Size (In MW)", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="form-group">
+                                        @Html.Label("Total number of turbines") <label class="small-text"> installed in India</label>
+                                        @Html.TextBoxFor(m => m.TotalTurbineInd, new { @class = "form-control IsNumberTwoDigit", @placeholder = "No. of turbines", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="form-group">
+                                        @Html.Label("Total No of Countries presence") <label class="small-text">(installed presence)</label>
+                                        @Html.TextBoxFor(m => m.ContriesPresence, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Countries Presence", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                            </div>*@
+                        <div class="row mt-12">
+                            <div class="col-sm-12">
+                                @Html.Label("Continental Spread ") <label class="small-text">across six continents</label>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="card marginbottom">
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    @Html.Label("Asia")
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    @Html.Label("North America")
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    @Html.Label("South America")
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    @Html.Label("Australia")
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    @Html.Label("Europe")
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    @Html.Label("Africa")
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    @Html.TextBoxFor(m => m.CsAsia, new { @class = "form-control IsNumberTwoDigit", @placeholder = "MW", @autocomplete = "off" })
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    @Html.TextBoxFor(m => m.CsNorthAmerica, new { @class = "form-control IsNumberTwoDigit", @placeholder = "MW", @autocomplete = "off" })
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    @Html.TextBoxFor(m => m.CsSouthAmerica, new { @class = "form-control IsNumberTwoDigit", @placeholder = "MW", @autocomplete = "off" })
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    @Html.TextBoxFor(m => m.CsAustralia, new { @class = "form-control IsNumberTwoDigit", @placeholder = "MW", @autocomplete = "off" })
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    @Html.TextBoxFor(m => m.CsEurope, new { @class = "form-control IsNumberTwoDigit", @placeholder = "MW", @autocomplete = "off" })
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    @Html.TextBoxFor(m => m.CsAfrica, new { @class = "form-control IsNumberTwoDigit", @placeholder = "MW", @autocomplete = "off" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @*<div class="row">
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+
+                                    </div>
+                                </div>
+                            </div>*@
+                        <div class="row">
+                            <div class="col-sm-12">
+                                @Html.Label("Product Size (Range)") <label class="small-text">% of total MW installed</label>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="card marginbottom">
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    @Html.Label("Small WTGs  < 750 kW")
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.Label("Megawatt  < 750 – 1500 kW")
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.Label("Mainstream< 1501 – 2500 kW ")
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(m => m.PSSmallWtg, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Small WTG", @autocomplete = "off" })
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(m => m.PSMegawatt, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Megawatt", @autocomplete = "off" })
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(m => m.PSMainStream, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Main Stream", @autocomplete = "off" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card margin-top @(LoginDetails.DeptId.ToString() == "2" ? "" : "restrict-div") ">
+                    <div class="card-header">
+                        <h6>Total no of employee</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    @Html.Label("Global Head Count") <label class="small-text">for the group</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    @Html.Label("India Employees")
+                                </div>
+                                <div class="col-sm-2">
+                                    @Html.Label("Wind Business")
+                                </div>
+                                <div class="col-sm-2">
+                                    @Html.Label("SEForge")
+                                </div>
+                                <div class="col-sm-2">
+                                    @Html.Label("Overseas")
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    @Html.TextBoxFor(m => m.GlobalHeadCount, new { @class = "form-control numberOnly", @placeholder = "Head Count", @autocomplete = "off" })
+                                </div>
+                                <div class="col-sm-2">
+                                    @Html.TextBoxFor(m => m.IndianEmployee, new { @class = "form-control numberOnly", @placeholder = "Head Count", @autocomplete = "off" })
+                                </div>
+                                <div class="col-sm-2">
+                                    @Html.TextBoxFor(m => m.WindBussuness, new { @class = "form-control numberOnly", @placeholder = "Head Count", @autocomplete = "off" })
+                                </div>
+                                <div class="col-sm-2">
+                                    @Html.TextBoxFor(m => m.SEForge, new { @class = "form-control numberOnly", @placeholder = "Head Count", @autocomplete = "off" })
+                                </div>
+                                <div class="col-sm-2">
+                                    @Html.TextBoxFor(m => m.Overseas, new { @class = "form-control numberOnly", @placeholder = "Head Count", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card margin-top @(LoginDetails.DeptId.ToString() == "3"? "" : "restrict-div")">
+                    <div class="card-header">
+                        <h6>Manufacturing and R&D units</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    @Html.Label("Existing manufacturing facilities") <label class="small-text">(Including SE Forge)</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    @Html.Label("Research and Development")
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    @Html.TextBoxFor(m => m.ExitManufactureFac, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Existing Facility", @autocomplete = "off" })
+                                </div>
+                                <div class="col-sm-6">
+                                    @Html.TextBoxFor(m => m.ResearchDevelope, new { @class = "form-control", @placeholder = "Research & Development", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card margin-top @(LoginDetails.DeptId.ToString() == "4"? "" : "restrict-div")">
+                    <div class="card-header">
+                        <h6>Suzlon OMS</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    @Html.Label("Total MW ") <label class="small-text">under service portfolio</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    @Html.Label("Total no of turbine") <label class="small-text">under service portfolio</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    @Html.Label("Avarage Machine availability")
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(m => m.TotalMWSerivePortfolio, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Total MW", @autocomplete = "off" })
+                                </div>
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(m => m.TurbineServicePortfolio, new { @class = "form-control numberOnly", @placeholder = "No of turbine", @autocomplete = "off" })
+                                </div>
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(m => m.AvgMachineAvailable, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Average Machine Availability", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                @Html.Label("Country wise service details")
+                            </div>
+                            <div class="col-sm-4 border-sm">
+                                <div class="form-group text-center">
+                                    @Html.Label("India", new { @class = "text-center" })
+                                    <div class="row text-left">
+                                        <div class="col-sm-6">
+                                            <label class="small-text">WTG</label>
+                                            @Html.TextBoxFor(m => m.IndWTG, new { @class = "form-control numberOnly", @placeholder = "WTG", @autocomplete = "off" })
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label class="small-text">MW</label>
+                                            @Html.TextBoxFor(m => m.IndMW, new { @class = "form-control numberOnly", @placeholder = "MW", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 border-sm">
+                                <div class="form-group text-center">
+                                    @Html.Label("Sri Lanka")
+                                    <div class="row text-left">
+                                        <div class="col-sm-6">
+                                            <label class="small-text">WTG</label>
+                                            @Html.TextBoxFor(m => m.SLWTG, new { @class = "form-control numberOnly", @placeholder = "WTG", @autocomplete = "off" })
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label class="small-text">MW</label>
+                                            @Html.TextBoxFor(m => m.SLMW, new { @class = "form-control numberOnly", @placeholder = "MW", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 border-sm">
+                                <div class="form-group text-center">
+                                    @Html.Label("Australia")
+                                    <div class="row text-left">
+                                        <div class="col-sm-6">
+                                            <label class="small-text">WTG</label>
+                                            @Html.TextBoxFor(m => m.AusWTG, new { @class = "form-control numberOnly", @placeholder = "WTG", @autocomplete = "off" })
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label class="small-text">MW</label>
+                                            @Html.TextBoxFor(m => m.AusMW, new { @class = "form-control numberOnly", @placeholder = "MW", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 border-sm">
+                                <div class="form-group text-center">
+                                    @Html.Label("South Africa")
+                                    <div class="row text-left">
+                                        <div class="col-sm-6">
+                                            <label class="small-text">WTG</label>
+                                            @Html.TextBoxFor(m => m.SAWTG, new { @class = "form-control numberOnly", @placeholder = "WTG", @autocomplete = "off" })
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label class="small-text">MW</label>
+                                            @Html.TextBoxFor(m => m.SAMW, new { @class = "form-control numberOnly", @placeholder = "MW", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 border-sm">
+                                <div class="form-group text-center">
+                                    @Html.Label("Portugal")
+                                    <div class="row text-left">
+                                        <div class="col-sm-6">
+                                            <label class="small-text">WTG</label>
+                                            @Html.TextBoxFor(m => m.PtgWTG, new { @class = "form-control numberOnly", @placeholder = "WTG", @autocomplete = "off" })
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label class="small-text">MW</label>
+                                            @Html.TextBoxFor(m => m.ptgMW, new { @class = "form-control numberOnly", @placeholder = "MW", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 border-sm">
+                                <div class="form-group text-center">
+                                    @Html.Label("Romania")
+                                    <div class="row text-left">
+                                        <div class="col-sm-6">
+                                            <label class="small-text">WTG</label>
+                                            @Html.TextBoxFor(m => m.RomWTG, new { @class = "form-control numberOnly", @placeholder = "WTG", @autocomplete = "off" })
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label class="small-text">MW</label>
+                                            @Html.TextBoxFor(m => m.RomMW, new { @class = "form-control numberOnly", @placeholder = "MW", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 border-sm">
+                                <div class="form-group text-center">
+                                    @Html.Label("Spain")
+                                    <div class="row text-left">
+                                        <div class="col-sm-6">
+                                            <label class="small-text">WTG</label>
+                                            @Html.TextBoxFor(m => m.SpainWTG, new { @class = "form-control numberOnly", @placeholder = "WTG", @autocomplete = "off" })
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label class="small-text">MW</label>
+                                            @Html.TextBoxFor(m => m.SpainMW, new { @class = "form-control numberOnly", @placeholder = "MW", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 border-sm">
+                                <div class="form-group text-center">
+                                    @Html.Label("Turkey")
+                                    <div class="row text-left">
+                                        <div class="col-sm-6">
+                                            <label class="small-text">WTG</label>
+                                            @Html.TextBoxFor(m => m.TurkWTG, new { @class = "form-control numberOnly", @placeholder = "WTG", @autocomplete = "off" })
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label class="small-text">MW</label>
+                                            @Html.TextBoxFor(m => m.TurkMW, new { @class = "form-control numberOnly", @placeholder = "MW", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 border-sm">
+                                <div class="form-group text-center">
+                                    @Html.Label("Nicaragua")
+                                    <div class="row text-left">
+                                        <div class="col-sm-6">
+                                            <label class="small-text">WTG</label>
+                                            @Html.TextBoxFor(m => m.NicaWTG, new { @class = "form-control numberOnly", @placeholder = "WTG", @autocomplete = "off" })
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label class="small-text">MW</label>
+                                            @Html.TextBoxFor(m => m.NicarMW, new { @class = "form-control numberOnly", @placeholder = "MW", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card margin-top @(LoginDetails.DeptId.ToString() == "5"? "" : "restrict-div")">
+                    <div class="card-header">
+                        <h6>Order book position</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-sm-6">
+
+                                            @Html.Label("Order book position (MW)") <label class="small-text">(SEFL and Service orders over and above this order book)</label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            @Html.Label("Value of Order Book")
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            @Html.TextBoxFor(m => m.OrderBookPosition, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Order book position", @autocomplete = "off" })
+                                        </div>
+                                        <div class="col-sm-6">
+                                            @Html.TextBoxFor(m => m.ValOrderBook, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Value order book", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="card marginbottom">
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    @Html.Label("Central Auctions ")
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.Label("State Auctions/PSU")
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.Label("Captive/Retail")
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(m => m.CentralAuction, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Central Auctions", @autocomplete = "off" })
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(m => m.StateAuction, new { @class = "form-control IsNumberTwoDigit", @placeholder = "State Auction", @autocomplete = "off" })
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(m => m.CapativeOrRetail, new { @class = "form-control IsNumberTwoDigit", @placeholder = "captive", @autocomplete = "off" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card margin-top @(LoginDetails.DeptId.ToString() == "6"? "" : "restrict-div")">
+                    <div class="card-header">
+                        <h6>Global Customer</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    @Html.Label("Customers Globally")
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    @Html.TextBoxFor(m => m.CustomerGlob, new { @class = "form-control IsNumberTwoDigit", @placeholder = "Customer globally", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card margin-top @(LoginDetails.DeptId.ToString() == "7"? "" : "restrict-div")">
+                    <div class="card-header">
+                        <h6>Green Fact</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    @Html.Label("Suzlon’s 18800+ MW wind energy installations are equivalent to:")
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            @Html.Label("Trees absorbing CO2 per year")
+                                        </div>
+                                        <div class="col-sm-2">
+                                            @Html.Label("Cars taken off the road")
+                                        </div>
+                                        <div class="col-sm-2">
+                                            @Html.Label("Households powered")
+                                        </div>
+                                        <div class="col-sm-2">
+                                            @Html.Label("Tonnes of coal saved")
+                                        </div>
+                                        <div class="col-sm-3">
+                                            @Html.Label("Tonnes of C02 emissions prevented")
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            @Html.TextBoxFor(m => m.EqvtToTree, new { @class = "form-control", @placeholder = "Trees absorbing CO2 per year", @autocomplete = "off", @maxlength = "60" })
+                                        </div>
+                                        <div class="col-sm-2">
+                                            @Html.TextBoxFor(m => m.EqvtToCars, new { @class = "form-control", @placeholder = "Cars taken off the road", @autocomplete = "off", @maxlength = "60" })
+                                        </div>
+                                        <div class="col-sm-2">
+                                            @Html.TextBoxFor(m => m.EqvtToHousehold, new { @class = "form-control", @placeholder = "Households powered", @autocomplete = "off", @maxlength = "60" })
+                                        </div>
+                                        <div class="col-sm-2">
+                                            @Html.TextBoxFor(m => m.EqvtToCoal, new { @class = "form-control", @placeholder = "Tonnes of coal saved", @autocomplete = "off", @maxlength = "60" })
+                                        </div>
+                                        <div class="col-sm-3">
+                                            @Html.TextBoxFor(m => m.EqvtToCo, new { @class = "form-control", @placeholder = "Tonnes of C02 emissions prevented", @autocomplete = "off", @maxlength = "60" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                    <div class="row margin-top">
+                        <div class="col-sm-12">
+                            <button type="submit" id="Save" class="btn btn-success" @(LoginDetails.DeptId.ToString() == "" ? "disabled" : "")><i class="fa fa-save"></i> Submit</button>
+                        </div>
+                    </div>
+            }
+        </div>
+    </div>
+</div>
+<style>
+    label {
+        font-weight: bold;
+        font-size: 9pt;
+    }
+</style>
+@Scripts.Render("~/bundles/jquery")
+<script src="~/Scripts/keyfact.js?ver=@DateTime.Now.Ticks.ToString()"></script>
+@if (ViewBag.ResultMessage != null)
+{
+    <script type="text/javascript">toastr.success("@ViewBag.ResultMessage", "Cheat Sheet");</script>
+}
